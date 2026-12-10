@@ -74,9 +74,6 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     if: |
       github.repository == 'developer-friendly/blog' &&
       (
@@ -118,11 +115,6 @@ jobs:
         with:
           name: build-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: site
-      - id: deployment
-        name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: build-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - if: ${{ github.repository == 'developer-friendly/blog' }}
         id: netlify
         name: Deploy to Netlify
@@ -134,6 +126,25 @@ jobs:
           build_command: echo Skipping building the web files
           build_directory: site
           install_command: echo Skipping installing the dependencies
+
+  # Deploys from its own job: in the job that uploads the artifact,
+  # deploy-pages can list the run's artifacts before the fresh upload is
+  # visible and fail with "No artifacts named ... were found".
+  pages:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: build-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   lychee:
     if: |

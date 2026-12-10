@@ -448,4 +448,4 @@ I can definitly see myself coming back to this article in a future. :wink:
 [^facts]: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html
 [^hostvars]: https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html
 [^eip]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html
-[^inventory-bastion]: https://www.adainese.it/blog/2022/10/30/ansible-with-bastion-host/
+[^inventory-bastion]: https://www.adainese.it/ansible/117running-ansible-playbooks-through-a-bastion-host/running-ansible-playbooks-through-a-bastion-host/
