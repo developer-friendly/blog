@@ -64,7 +64,7 @@ repos:
       - id: commitlint
         language: node
         stages: [commit-msg]
-        additional_dependencies: ["@commitlint/config-conventional@21.2.4"]
+        additional_dependencies: ["@commitlint/config-conventional@21.3.0"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
     hooks:
