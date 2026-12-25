@@ -1,6 +1,6 @@
 httpx<1
 mkdocs-exclude<2
-mkdocs-git-authors-plugin<1
+mkdocs-git-authors-plugin<2
 mkdocs-git-committers-plugin-2<3
 mkdocs-git-revision-date-localized-plugin<2
 mkdocs-glightbox<1
